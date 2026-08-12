@@ -1,0 +1,21 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Little Lemon - Menu{% endblock %}
+{% block content %}
+  <h1>Our Menu</h1>
+  <table>
+    <thead>
+      <tr><th>Dish</th><th>Description</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+      {% for item in menu_items %}
+        <tr>
+          <td><a href="{% url 'menu_item' item.pk %}">{{ item.title }}</a></td>
+          <td>{{ item.description }}</td>
+          <td>${{ item.price }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">No menu items available yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

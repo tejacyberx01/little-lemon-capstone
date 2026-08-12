@@ -1,0 +1,21 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Little Lemon - Home{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Little Lemon</h1>
+    <h2>Chicago</h2>
+    <p>We are a family owned Mediterranean restaurant, focused on traditional recipes served with a
+      modern twist.</p>
+    <a class="btn" href="{% url 'book' %}">Reserve a Table</a>
+  </section>
+
+  <h2>Featured Items</h2>
+  {% for item in featured %}
+    <div class="card">
+      <strong>{{ item.title }}</strong> &mdash; ${{ item.price }}
+      <p>{{ item.description }}</p>
+    </div>
+  {% empty %}
+    <p>No menu items yet. Add some from the admin panel.</p>
+  {% endfor %}
+{% endblock %}
